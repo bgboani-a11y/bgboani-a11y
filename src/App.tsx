@@ -11,500 +11,507 @@ declare global {
 
 export default function App() {
   useEffect(() => {
-    if (window.mermaid) {
-      window.mermaid.initialize({
-        startOnLoad: true,
-        theme: "base",
-        themeVariables: {
-          primaryColor: "#1e3a8a",
-          primaryTextColor: "#ffffff",
-          primaryBorderColor: "#1e3a8a",
-          lineColor: "#64748b",
-          secondaryColor: "#f3f4f6",
-          tertiaryColor: "#ffffff",
-          fontSize: "14px",
-        },
+    const script = document.createElement("script");
+    script.type = "module";
+    script.textContent = `
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ 
+        startOnLoad: false, 
+        theme: 'base',
+        themeVariables: { 
+          primaryColor:'#e0e7ff', 
+          primaryTextColor:'#1e3a8a',
+          primaryBorderColor:'#2563eb', 
+          lineColor:'#94a3b8', 
+          fontFamily:'Inter, sans-serif' 
+        } 
       });
-    }
+      mermaid.run();
+    `;
+    document.body.appendChild(script);
   }, []);
 
   return (
-    <div className="bg-white text-gray-900 font-sans">
-      {/* Блок 1: Титульный */}
-      <section className="min-h-screen flex items-center justify-center px-6 py-16 border-b border-gray-200 bg-[#f3f4f6]">
-        <div className="max-w-4xl text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-[#1e3a8a] mb-6 leading-tight">
-            Искусственный интеллект в образовании
+    <>
+      {/* 1. HERO */}
+      <header style={{ background: "var(--bg)" }}>
+        <div className="wrap" style={{ paddingTop: "3.5rem", paddingBottom: "2.5rem" }}>
+          <span
+            className="tag"
+            style={{ background: "#e0e7ff", color: "var(--pri)" }}
+          >
+            Исследование · декабрь 2026
+          </span>
+          <h1
+            style={{
+              fontSize: "2.1rem",
+              lineHeight: 1.15,
+              fontWeight: 800,
+              margin: ".9rem 0 .6rem",
+              color: "var(--pri)",
+            }}
+          >
+            Применение ИИ в образовании:
+            <br />
+            обычный поиск против Deep Research в Qwen
           </h1>
-          <p className="text-xl md:text-2xl text-gray-700 mb-8 font-light">
-            Исследование эффективности, нормативного регулирования и инфраструктуры
+          <p className="muted" style={{ maxWidth: "44rem" }}>
+            Сравнение двух режимов на одном промпте, проверка четырёх фактических
+            утверждений по первоисточникам и карта инструментов из лекции
+            «Искусственный интеллект: роль и значение в образовании» (ЦОПП РД,
+            20:47).
           </p>
-          <div className="text-sm text-gray-500 space-y-1">
-            <p>Аналитический обзор и фактчекинг ключевых утверждений</p>
-            <p>2024–2026</p>
+          <div
+            style={{
+              marginTop: "1.25rem",
+              display: "flex",
+              gap: ".6rem",
+              flexWrap: "wrap",
+            }}
+          >
+            <a href="#fact" className="btn btn-p">
+              Результаты фактчекинга
+            </a>
+            <a href="#compare" className="btn btn-s">
+              Таблица сравнения
+            </a>
+          </div>
+          <div
+            className="card"
+            style={{
+              marginTop: "2rem",
+              display: "flex",
+              gap: "2rem",
+              flexWrap: "wrap",
+            }}
+          >
+            <div>
+              <div className="kpi">5</div>
+              <div className="muted">разделов — обычный поиск</div>
+            </div>
+            <div>
+              <div className="kpi">7</div>
+              <div className="muted">разделов — Deep Research</div>
+            </div>
+            <div>
+              <div className="kpi">4</div>
+              <div className="muted">утверждения проверено</div>
+            </div>
+            <div>
+              <div className="kpi">2 / 4</div>
+              <div className="muted">не подтверждены полностью</div>
+            </div>
+            <div>
+              <div className="kpi">5</div>
+              <div className="muted">критериев сравнения</div>
+            </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* Блок 2: Введение */}
-      <section className="px-6 py-16 bg-[#f3f4f6]">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-8">
-            Актуальность
-          </h2>
-          <div className="space-y-6 text-lg leading-relaxed text-gray-800">
-            <p>
-              Искусственный интеллект трансформирует образовательный ландшафт: от
-              адаптивных платформ обучения до автоматизированной оценки знаний.
-              Однако вокруг внедрения ИИ в образование существует множество
-              утверждений — часть из них подтверждается исследованиями, часть
-              требует уточнения, а некоторые не соответствуют действительности.
-            </p>
-            <p>
-              Данный материал представляет собой систематический анализ ключевых
-              заявлений о влиянии ИИ на образование, основанный на академических
-              исследованиях, нормативных документах и данных международных
-              организаций.
-            </p>
-            <div className="bg-white p-6 border-l-4 border-[#1e3a8a]">
-              <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                Ключевые вопросы исследования:
-              </h3>
-              <ul className="list-disc list-inside space-y-2 text-gray-700">
-                <li>Какова реальная эффективность ИИ-инструментов в обучении?</li>
+      {/* 2. МЕТОДОЛОГИЯ */}
+      <section className="sec">
+        <div className="wrap">
+          <h2>Методология</h2>
+          <p
+            className="muted"
+            style={{ margin: ".5rem 0 1.25rem", maxWidth: "48rem" }}
+          >
+            Одна и та же тема задавалась Qwen двумя способами. Сначала — краткий
+            информационный обзор в обычном режиме, затем — развёрнутый
+            аналитический отчёт в Deep Research. После этого отдельные
+            утверждения расширенного отчёта проверялись по независимым
+            источникам.
+          </p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
+              gap: "1rem",
+            }}
+          >
+            <div className="card">
+              <strong>Обычный поиск</strong>
+              <ul
+                className="muted"
+                style={{ marginTop: ".5rem", paddingLeft: "1.1rem" }}
+              >
                 <li>
-                  Как регулируется использование ИИ в образовании на
-                  международном и национальном уровнях?
+                  5 тематических частей: технологии, примеры, преимущества,
+                  риски, перспективы
                 </li>
                 <li>
-                  Готова ли образовательная инфраструктура к массовому внедрению
-                  ИИ?
+                  Примеры: Khanmigo, Duolingo, Яндекс.Учебник, решения
+                  СберОбразования
+                </li>
+                <li>
+                  Источники — внутренние маркеры вида [[72]], [[20]]; названий и
+                  URL нет
+                </li>
+              </ul>
+            </div>
+            <div className="card">
+              <strong>Deep Research</strong>
+              <ul
+                className="muted"
+                style={{ marginTop: ".5rem", paddingLeft: "1.1rem" }}
+              >
+                <li>
+                  7 разделов, включая исследования, международный и российский
+                  опыт
+                </li>
+                <li>
+                  Примеры: Gradescope, Khanmigo, Duolingo Max, EU AI Act
+                </li>
+                <li>
+                  Отдельный список источников: UNESCO, OECD, NBER, право ЕС,
+                  ведомства РФ
                 </li>
               </ul>
             </div>
           </div>
+          <p className="muted" style={{ marginTop: "1rem", fontSize: ".82rem" }}>
+            Ограничение метода: сравнение относится к двум конкретным ответам и
+            не доказывает, что один режим всегда лучше другого. Исходный
+            результат Deep Research был получен текстовым файлом; PDF-экспорт
+            прикладывается отдельно, если этого требует чек-лист.
+          </p>
         </div>
       </section>
 
-      {/* Блок 3: Методология */}
-      <section className="px-6 py-16 border-b border-gray-200">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-8">
-            Методология
-          </h2>
-          <div className="space-y-6 text-lg leading-relaxed text-gray-800">
-            <p>Анализ основан на трёх группах источников:</p>
-            <div className="grid md:grid-cols-3 gap-6 mt-8">
-              <div className="bg-[#f3f4f6] p-6">
-                <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                  Академические исследования
-                </h3>
-                <p className="text-gray-700">
-                  Рецензируемые публикации, рабочие статьи NBER, экспериментальные
-                  данные по эффективности ИИ-инструментов
-                </p>
-              </div>
-              <div className="bg-[#f3f4f6] p-6">
-                <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                  Нормативные документы
-                </h3>
-                <p className="text-gray-700">
-                  EU AI Act, рекомендации UNESCO, национальные стратегии и
-                  концепции развития ИИ в образовании
-                </p>
-              </div>
-              <div className="bg-[#f3f4f6] p-6">
-                <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                  Статистические данные
-                </h3>
-                <p className="text-gray-700">
-                  Отчёты международных организаций, данные по инфраструктурной
-                  готовности образовательных учреждений
-                </p>
-              </div>
+      {/* 3. СРАВНЕНИЕ */}
+      <section className="sec" id="compare">
+        <div className="wrap">
+          <h2>Сравнение по пяти критериям</h2>
+          <div style={{ overflowX: "auto", marginTop: "1.25rem" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Критерий</th>
+                  <th>Обычный поиск</th>
+                  <th>Deep Research</th>
+                  <th>Оценка</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <b>Полнота</b>
+                  </td>
+                  <td>Все 5 вопросов запроса, обзор краткий</td>
+                  <td>
+                    Те же темы + исследования, международный и российский опыт
+                  </td>
+                  <td>DR для комплексной работы; обычный — для первичного обзора</td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>Глубина</b>
+                  </td>
+                  <td>Тезисы компактно, механизмы раскрыты ограниченно</td>
+                  <td>
+                    Разделение по группам пользователей, ИИ-тьюторы,
+                    предиктивная аналитика
+                  </td>
+                  <td>DR шире, но часть выводов обобщена</td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>Актуальность</b>
+                  </td>
+                  <td>Заявлен период 2024–2026, библиографии нет</td>
+                  <td>
+                    Отчёт датирован декабрём 2026, есть NBER-2026; часть данных
+                    — UNESCO 2023
+                  </td>
+                  <td>Дата отчёта не гарантирует свежесть каждого факта</td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>Достоверность</b>
+                  </td>
+                  <td>Ссылки — числовые маркеры, проверка затруднена</td>
+                  <td>
+                    Авторитетные организации, но ссылки общи; найдены 1 ошибка и
+                    1 неподтверждённый тезис
+                  </td>
+                  <td>Оба ответа требуют фактчекинга</td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>Структурированность</b>
+                  </td>
+                  <td>5 разделов + заключение, удобно как конспект</td>
+                  <td>7 разделов + нумерованный список источников</td>
+                  <td>DR для отчёта; обычный — для справки</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. ФАКТЧЕКИНГ */}
+      <section className="sec" id="fact">
+        <div className="wrap">
+          <h2>Фактчекинг: что выдержало проверку</h2>
+          <p
+            className="muted"
+            style={{ margin: ".5rem 0 1.25rem", maxWidth: "48rem" }}
+          >
+            «Подтверждено» — источник прямо поддерживает тезис; «частично» —
+            основа верна, формулировку надо уточнить; «не подтверждено» —
+            положение не удалось подтвердить указанным источником.
+          </p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))",
+              gap: "1rem",
+            }}
+          >
+            <div className="card">
+              <span className="tag ok">Подтверждено с оговорками</span>
+              <p style={{ marginTop: ".6rem" }}>
+                <b>Khanmigo: +1,3 процентильного ранга за триместр</b>
+              </p>
+              <p className="muted" style={{ fontSize: ".85rem" }}>
+                Двухлетний кластерный РКИ в 18 школах Теннесси. Оговорки
+                авторов: прирост сопоставим с практикой на Khan Academy без ИИ,
+                тьютор использовался нечасто. Уникальный эффект ИИ не доказан.
+              </p>
+              <p style={{ fontSize: ".78rem", marginTop: ".5rem" }}>
+                <a
+                  href="https://www.nber.org/papers/w35620"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  NBER WP 35620, Oreopoulos & Low, 2026
+                </a>
+              </p>
             </div>
-            <p className="mt-8">
-              Каждое ключевое утверждение проверено по принципу фактчекинга с
-              присвоением статуса подтверждения:{" "}
-              <span className="font-semibold text-green-700">подтверждено</span>,{" "}
-              <span className="font-semibold text-yellow-700">
-                частично подтверждено
-              </span>
-              , или{" "}
-              <span className="font-semibold text-red-700">не подтверждено</span>.
+            <div className="card">
+              <span className="tag mid">Частично подтверждено</span>
+              <p style={{ marginTop: ".6rem" }}>
+                <b>EU AI Act: высокий риск и запрет распознавания эмоций</b>
+              </p>
+              <p className="muted" style={{ fontSize: ".85rem" }}>
+                Регламент (ЕС) 2024/1689 относит к высокому риску системы для
+                зачисления, оценки результатов, определения уровня и мониторинга
+                поведения на тестах; распознавание эмоций в учебных заведениях
+                запрещено, кроме медицинских целей и целей безопасности.
+                Обобщать запрет на любой анализ эмоций или объявлять все
+                образовательные ИИ-системы высокорисковыми нельзя.
+              </p>
+              <p style={{ fontSize: ".78rem", marginTop: ".5rem" }}>
+                <a
+                  href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  EUR-Lex, ст. 5(1)(f), прил. III
+                </a>
+              </p>
+            </div>
+            <div className="card">
+              <span className="tag no">Не подтверждено</span>
+              <p style={{ marginTop: ".6rem" }}>
+                <b>UNESCO: «менее 10% школ имеют инфраструктуру»</b>
+              </p>
+              <p className="muted" style={{ fontSize: ".85rem" }}>
+                Фактически: менее 10% опрошенных школ и университетов
+                разработали институциональные правила по генеративному ИИ (опрос
+                май 2023, 450+ учреждений). Показатель относится к правилам, а
+                не к инфраструктуре стран с низким доходом — перепутаны предмет
+                и смысл.
+              </p>
+              <p style={{ fontSize: ".78rem", marginTop: ".5rem" }}>
+                <a
+                  href="https://www.unesco.org/en/articles/unesco-survey-less-10-schools-and-universities-have-formal-guidance-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  UNESCO, 01.06.2023 (обновл. 18.09.2024)
+                </a>
+              </p>
+            </div>
+            <div className="card">
+              <span className="tag no">Не подтверждено</span>
+              <p style={{ marginTop: ".6rem" }}>
+                <b>РФ: «Концепция утверждена в 2024 году»</b>
+              </p>
+              <p className="muted" style={{ fontSize: ".85rem" }}>
+                Подтверждается создание рабочей группы по применению ИИ в
+                образовании (11.06.2024). Сообщения 2026 года говорят о
+                разработке концепции и методических рекомендаций. Утверждать
+                утверждение документа в 2024 году оснований нет — формулировку
+                следует исключить или заменить.
+              </p>
+              <p style={{ fontSize: ".78rem", marginTop: ".5rem" }}>
+                <a
+                  href="https://edu.gov.ru/press/8564/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Минпросвещения России, 11.06.2024
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. ДИАГРАММА */}
+      <section className="sec">
+        <div className="wrap">
+          <h2>Ландшафт инструментов ИИ в образовании</h2>
+          <p
+            className="muted"
+            style={{ margin: ".5rem 0 1.25rem", maxWidth: "48rem" }}
+          >
+            Классификация по материалам лекции (Задание 2). Названия, версии и
+            тарифы переданы как сведения лекции и не являются независимой
+            проверкой актуальности.
+          </p>
+          <pre
+            className="mermaid"
+            style={{
+              background: "var(--bg)",
+              border: "1px dashed #cbd5e1",
+              borderRadius: "14px",
+              padding: "1rem",
+              overflow: "auto",
+            }}
+          >
+            {`mindmap
+  root((Искусственный интеллект в образовании))
+    Роль ИИ
+      Поддержка педагога
+      Самостоятельная работа
+    Учебные помощники
+      Кеша
+      Ядвига
+      Duolingo
+      Ask Code
+    Информация и тексты
+      ChatGPT
+      Copilot
+      Qwen
+      Proplex AI
+      Каспер ИИ
+    Создание материалов
+      Gamma
+      AI Slides
+      Презентариум
+      Сократик
+    Изображения
+      Imaginary
+      Кандинский 5.0
+    Российские решения
+      Яндекс GPT
+      GigaChat
+      Бегемот AI
+      Camp AI
+    Осознанное применение
+      Проверка ответов
+      Роль учителя сохраняется`}
+          </pre>
+          <p className="muted" style={{ fontSize: ".78rem", marginTop: ".6rem" }}>
+            Если схема не отобразилась — замените блок тегом &lt;img&gt; с
+            PNG-экспортом менткарты из Задания 2.
+          </p>
+        </div>
+      </section>
+
+      {/* 6. ВЫВОДЫ */}
+      <section className="sec">
+        <div className="wrap">
+          <h2>Выводы и рекомендации</h2>
+          <ol
+            style={{
+              marginTop: "1rem",
+              paddingLeft: "1.3rem",
+              lineHeight: 1.7,
+            }}
+          >
+            <li>
+              Обычный поиск Qwen эффективен для быстрого знакомства с темой;
+              Deep Research — для развёрнутой работы с исследовательским и
+              нормативным контекстом.
+            </li>
+            <li>
+              Развёрнутость отчёта не означает подтверждённости его положений: 2
+              из 4 проверенных утверждений оказались неточными или
+              неподтверждёнными.
+            </li>
+            <li>
+              Любое существенное число и нормативную ссылку нужно сверять с
+              первоисточником — встроенные фильтры снижают риск галлюцинаций, но
+              не устраняют его.
+            </li>
+            <li>
+              ИИ — вспомогательный инструмент: он снимает рутину (поиск,
+              конспект, презентация), но ответственность за содержание,
+              оценивание и поддержку учащихся остаётся за педагогом и автором
+              работы.
+            </li>
+          </ol>
+          <blockquote
+            className="card"
+            style={{ marginTop: "1.25rem" }}
+          >
+            «ИИ не должен заменять педагога. Его роль — дополнять работу
+            учителя, освобождая время для сопровождения и взаимодействия с
+            учениками. Результаты нейросетей требуют проверки».
+            <div
+              className="muted"
+              style={{ fontSize: ".8rem", marginTop: ".4rem" }}
+            >
+              — из конспекта лекции
+            </div>
+          </blockquote>
+        </div>
+      </section>
+
+      {/* 7. FOOTER */}
+      <footer style={{ background: "var(--pri)", color: "#e2e8f0" }}>
+        <div
+          className="wrap"
+          style={{
+            padding: "2.5rem 1.25rem",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
+            gap: "1.5rem",
+          }}
+        >
+          <div>
+            <b style={{ color: "#fff" }}>Маркировка использования ИИ</b>
+            <p style={{ fontSize: ".82rem", marginTop: ".5rem" }}>
+              Для подготовки сайта использовались: Qwen (обычный режим — план;
+              режим «Веб-разработка» — вёрстка), Mermaid.js — схема из Задания
+              2, сервисы транскрибации — на этапе подготовки конспекта лекции.
+              Фактчекинг, тексты и финальная редактура выполнены автором.
+              Вымышленные показатели в макет не включались.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Блок 4: Фактчекинг */}
-      <section className="px-6 py-16 bg-[#f3f4f6]">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-12 text-center">
-            Фактчекинг ключевых утверждений
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Карточка 1: Khanmigo — Зелёный */}
-            <div className="bg-white p-6 border-l-4 border-green-600">
-              <div className="flex items-start justify-between mb-4 gap-4">
-                <h3 className="text-xl font-semibold text-gray-900 flex-1">
-                  Khanmigo: +1,3 процентильного ранга за триместр
-                </h3>
-                <span className="shrink-0 px-3 py-1 bg-green-100 text-green-800 text-sm font-semibold rounded">
-                  Подтверждено с оговорками
-                </span>
-              </div>
-              <div className="text-gray-700 mb-4 space-y-3">
-                <p>
-                  Исследование NBER (Working Paper 35620, Oreopoulos et al., 2026):
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Назначение Khanmigo повышает математические достижения на 1,3 национальных процентильных ранга за триместр</li>
-                  <li>Эффект составляет 0,06–0,08 SD за учебный год</li>
-                  <li>Исследование: 18 средних школ Теннесси, 2024–2026</li>
-                </ul>
-              </div>
-              <div className="text-sm text-gray-600 border-t border-gray-200 pt-4">
-                <p className="font-semibold mb-2">Критические оговорки:</p>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>
-                    <strong>Низкая частота использования:</strong> лишь 17% сессий с ошибками задействовали Khanmigo — эффект измерен при ограниченной интенсивности
-                  </li>
-                  <li>
-                    <strong>Сопоставимость с контролем:</strong> контрольная группа имела доступ к другим цифровым ресурсам; абсолютный выигрыш относительно практики без ИИ может быть меньше заявленного
-                  </li>
-                  <li>
-                    <strong>Контекстуальная специфичность:</strong> результаты получены в средних школах США и могут не воспроизводиться в иных образовательных системах
-                  </li>
-                  <li>
-                    <strong>Эффект назначения (ITT):</strong> измерялось влияние предложения инструмента, а не фактического использования — real-world эффект при системном внедрении неясен
-                  </li>
-                </ul>
-              </div>
-              <a
-                href="https://www.nber.org/papers/w35620"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-4 text-[#1e3a8a] hover:underline text-sm"
-              >
-                → NBER Paper w35620
-              </a>
-            </div>
-
-            {/* Карточка 2: EU AI Act — Жёлтый */}
-            <div className="bg-white p-6 border-l-4 border-yellow-500">
-              <div className="flex items-start justify-between mb-4 gap-4">
-                <h3 className="text-xl font-semibold text-gray-900 flex-1">
-                  EU AI Act: высокий риск и запрет распознавания эмоций
-                </h3>
-                <span className="shrink-0 px-3 py-1 bg-yellow-100 text-yellow-800 text-sm font-semibold rounded">
-                  Частично подтверждено
-                </span>
-              </div>
-              <p className="text-gray-700 mb-4">
-                Регламент EU AI Act (2024/1689) действительно классифицирует ИИ в
-                образовании как систему высокого риска и запрещает использование
-                ИИ для распознавания эмоций в определённых контекстах.
-              </p>
-              <div className="text-sm text-gray-600 border-t border-gray-200 pt-4">
-                <p className="font-semibold mb-2">Уточнение:</p>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>
-                    Запрет на распознавание эмоций касается конкретных сценариев
-                  </li>
-                  <li>
-                    Не все системы ИИ в образовании подпадают под категорию
-                    высокого риска
-                  </li>
-                  <li>Регламент вступает в силу поэтапно в 2024–2026 гг.</li>
-                </ul>
-              </div>
-              <a
-                href="https://eur-lex.europa.eu/eli/reg/2024/1689"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-4 text-[#1e3a8a] hover:underline text-sm"
-              >
-                → EUR-Lex 32024R1689
-              </a>
-            </div>
-
-            {/* Карточка 3: UNESCO — Красный */}
-            <div className="bg-white p-6 border-l-4 border-red-600">
-              <div className="flex items-start justify-between mb-4 gap-4">
-                <h3 className="text-xl font-semibold text-gray-900 flex-1">
-                  UNESCO: менее 10% школ имеют инфраструктуру
-                </h3>
-                <span className="shrink-0 px-3 py-1 bg-red-100 text-red-800 text-sm font-semibold rounded">
-                  Не подтверждено
-                </span>
-              </div>
-              <p className="text-gray-700 mb-4">
-                Утверждение о том, что «менее 10% школ имеют инфраструктуру для
-                ИИ» не найдено в документах UNESCO в такой формулировке.
-              </p>
-              <div className="text-sm text-gray-600 border-t border-gray-200 pt-4">
-                <p className="font-semibold mb-2">Фактически:</p>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>
-                    Менее 10% учреждений имеют <strong>правила по генеративному ИИ</strong>
-                  </li>
-                  <li>Это касается политик, а не технической инфраструктуры</li>
-                  <li>
-                    Разрыв между наличием технологий и регламентов использования
-                  </li>
-                </ul>
-              </div>
-              <a
-                href="https://www.unesco.org/en/artificial-intelligence/education"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-4 text-[#1e3a8a] hover:underline text-sm"
-              >
-                → UNESCO AI &amp; Education
-              </a>
-            </div>
-
-            {/* Карточка 4: Концепция ИИ в РФ — Красный */}
-            <div className="bg-white p-6 border-l-4 border-red-600">
-              <div className="flex items-start justify-between mb-4 gap-4">
-                <h3 className="text-xl font-semibold text-gray-900 flex-1">
-                  Концепция ИИ в образовании утверждена в РФ в 2024
-                </h3>
-                <span className="shrink-0 px-3 py-1 bg-red-100 text-red-800 text-sm font-semibold rounded">
-                  Не подтверждено
-                </span>
-              </div>
-              <p className="text-gray-700 mb-4">
-                Отдельная «Концепция ИИ в образовании» не утверждалась в 2024
-                году в качестве самостоятельного документа.
-              </p>
-              <div className="text-sm text-gray-600 border-t border-gray-200 pt-4">
-                <p className="font-semibold mb-2">Фактически:</p>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>
-                    Национальная стратегия развития ИИ до 2030 (утверждена в
-                    2019, обновлена в 2024)
-                  </li>
-                  <li>
-                    Минпросвещения разрабатывает отдельные инициативы по ИИ в
-                    образовании
-                  </li>
-                  <li>
-                    Единый концептуальный документ по ИИ в образовании отсутствует
-                  </li>
-                </ul>
-              </div>
-              <a
-                href="https://edu.gov.ru"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-4 text-[#1e3a8a] hover:underline text-sm"
-              >
-                → Минпросвещения России
-              </a>
-            </div>
+          <div>
+            <b style={{ color: "#fff" }}>Источники проверки</b>
+            <ul style={{ fontSize: ".82rem", marginTop: ".5rem", paddingLeft: "1rem" }}>
+              <li>UNESCO — формальные правила по ИИ в учреждениях (2023/2024)</li>
+              <li>Регламент (ЕС) 2024/1689 — EUR-Lex</li>
+              <li>Oreopoulos, Low — NBER Working Paper 35620 (2026)</li>
+              <li>Минпросвещения России — сообщение от 11.06.2024</li>
+            </ul>
           </div>
-        </div>
-      </section>
-
-      {/* Блок 5: Менткарта */}
-      <section className="px-6 py-16 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-8 text-center">
-            Системная карта: ИИ в образовании
-          </h2>
-          <p className="text-center text-gray-700 mb-12 text-lg">
-            Взаимосвязь ключевых аспектов: исследования, регулирование,
-            инфраструктура и практика
-          </p>
-          <div className="bg-[#f3f4f6] p-4 md:p-8 overflow-x-auto">
-            <pre className="mermaid">
-              {`mindmap
-  root(("ИИ в образовании"))
-    Исследования
-      Khanmigo NBER 35620
-        ("+1.3 перцентиль")
-        ("18 школ Теннесси")
-        ("2024-2026")
-      Эффективность
-        ("Адаптивное обучение")
-        ("Персонализация")
-        ("Автоматизация оценки")
-    Регулирование
-      ("EU AI Act 2024/1689")
-        ("Высокий риск в образовании")
-        ("Запрет распознавания эмоций")
-        ("Поэтапное внедрение")
-      UNESCO
-        ("Менее 10% с правилами")
-        ("Этические рекомендации")
-        ("Глобальные стандарты")
-      Россия
-        ("Нацстратегия ИИ до 2030")
-        ("Инициативы Минпросвещения")
-        ("Нет единой концепции")
-    Инфраструктура
-      ("Техническая готовность")
-        ("Оборудование")
-        ("Сети и подключение")
-        ("Платформы")
-      ("Кадровая готовность")
-        ("Подготовка учителей")
-        ("Цифровые компетенции")
-        ("Методическая поддержка")
-    Практика
-      Инструменты
-        ("Khanmigo")
-        ("Адаптивные платформы")
-        ("Системы проверки")
-      ("Сценарии использования")
-        ("Репетиторство")
-        ("Обратная связь")
-        ("Администрирование")
-    Вызовы
-      Этические
-        ("Конфиденциальность")
-        ("Предвзятость алгоритмов")
-        ("Цифровое неравенство")
-      Организационные
-        ("Отсутствие политик")
-        ("Недостаток финансирования")
-        ("Сопротивление изменениям")`}
-            </pre>
-          </div>
-        </div>
-      </section>
-
-      {/* Блок 6: Выводы */}
-      <section className="px-6 py-16 bg-[#f3f4f6]">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-8">
-            Выводы и рекомендации
-          </h2>
-          <div className="space-y-6 text-lg leading-relaxed text-gray-800">
-            <div className="bg-white p-6 border-l-4 border-[#1e3a8a]">
-              <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                1. Эффективность ИИ подтверждена, но требует контекста
-              </h3>
-              <p className="text-gray-700">
-                Исследования показывают положительный эффект ИИ-инструментов
-                (Khanmigo: +1,3 перцентильного ранга), однако результаты зависят
-                от интенсивности использования и образовательного контекста.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 border-l-4 border-[#1e3a8a]">
-              <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                2. Регулирование развивается, но отстаёт от технологий
-              </h3>
-              <p className="text-gray-700">
-                EU AI Act устанавливает важные рамки, однако менее 10% учреждений
-                имеют внутренние правила по использованию генеративного ИИ.
-                Необходима разработка локальных политик.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 border-l-4 border-[#1e3a8a]">
-              <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                3. Инфраструктурный разрыв: технологии vs. политики
-              </h3>
-              <p className="text-gray-700">
-                Разрыв между наличием технических возможностей и наличием
-                регламентов использования создаёт риски неэтичного применения ИИ.
-                Приоритет — разработка этических стандартов и обучение педагогов.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 border-l-4 border-[#1e3a8a]">
-              <h3 className="font-semibold text-[#1e3a8a] mb-3">
-                4. Критическая оценка информации
-              </h3>
-              <p className="text-gray-700">
-                Многие распространённые утверждения об ИИ в образовании требуют
-                проверки. Необходима опора на рецензируемые исследования и
-                официальные документы, а не на медиа-нарративы.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Блок 7: Источники и подвал */}
-      <footer className="px-6 py-16 border-t border-gray-200 bg-[#f3f4f6]">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-8">
-            Источники
-          </h2>
-          <ul className="space-y-4 text-gray-700 mb-12 text-base leading-relaxed">
-            <li className="flex items-start gap-2">
-              <span className="text-[#1e3a8a] font-semibold mt-0.5">1.</span>
-              <a
-                href="https://www.nber.org/papers/w35620"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1e3a8a] hover:underline"
-              >
-                nber.org/papers/w35620 — Oreopoulos P. et al. &laquo;One Click
-                Away: AI Tutoring with Khanmigo in a Two-Year School
-                Experiment&raquo;, NBER Working Paper 35620, 2026
-              </a>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-[#1e3a8a] font-semibold mt-0.5">2.</span>
-              <a
-                href="https://eur-lex.europa.eu/eli/reg/2024/1689"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1e3a8a] hover:underline"
-              >
-                eur-lex.europa.eu — Regulation (EU) 2024/1689 (32024R1689), AI
-                Act, European Parliament and of the Council
-              </a>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-[#1e3a8a] font-semibold mt-0.5">3.</span>
-              <a
-                href="https://www.unesco.org/en/artificial-intelligence/education"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1e3a8a] hover:underline"
-              >
-                unesco.org — Artificial Intelligence in Education
-              </a>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-[#1e3a8a] font-semibold mt-0.5">4.</span>
-              <a
-                href="https://edu.gov.ru"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1e3a8a] hover:underline"
-              >
-                edu.gov.ru — Министерство просвещения Российской Федерации
-              </a>
-            </li>
-          </ul>
-
-          <div className="border-t border-gray-300 pt-8 space-y-4">
-            <div className="bg-white p-6 border-l-4 border-[#1e3a8a]">
-              <p className="text-sm font-semibold text-[#1e3a8a] mb-2">
-                Маркировка ИИ
-              </p>
-              <p className="text-sm text-gray-700 leading-relaxed">
-                Для генерации сайта использовался Qwen (режим Веб-разработка);
-                диаграмма — Mermaid.js; фактчекинг и редактура выполнены
-                автором.
-              </p>
-            </div>
-            <p className="text-xs text-gray-500">
-              Материал подготовлен в информационных целях. Все утверждения
-              проверены по указанным источникам. Дата последней проверки: 2026.
+          <div>
+            <b style={{ color: "#fff" }}>О работе</b>
+            <p style={{ fontSize: ".82rem", marginTop: ".5rem" }}>
+              Задание 3 · «Школа 21» · Тема: применение ИИ в образовании. Ссылка
+              на исходное исследование — в поле сдачи.
             </p>
           </div>
         </div>
       </footer>
-    </div>
+    </>
   );
 }
