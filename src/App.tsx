@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 declare global {
   interface Window {
@@ -10,12 +10,10 @@ declare global {
 }
 
 export default function App() {
-  const mermaidRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     if (window.mermaid) {
       window.mermaid.initialize({
-        startOnLoad: false,
+        startOnLoad: true,
         theme: "base",
         themeVariables: {
           primaryColor: "#1e3a8a",
@@ -27,14 +25,13 @@ export default function App() {
           fontSize: "14px",
         },
       });
-      window.mermaid.run();
     }
   }, []);
 
   return (
     <div className="bg-white text-gray-900 font-sans">
       {/* Блок 1: Титульный */}
-      <section className="min-h-screen flex items-center justify-center px-6 py-16 border-b border-gray-200">
+      <section className="min-h-screen flex items-center justify-center px-6 py-16 border-b border-gray-200 bg-[#f3f4f6]">
         <div className="max-w-4xl text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-[#1e3a8a] mb-6 leading-tight">
             Искусственный интеллект в образовании
@@ -158,18 +155,31 @@ export default function App() {
                   Подтверждено с оговорками
                 </span>
               </div>
-              <p className="text-gray-700 mb-4">
-                Исследование NBER (Working Paper 35620, Oreopoulos et al., 2026)
-                показало, что использование Khanmigo повышает математические
-                достижения на 1,3 национальных процентильных ранга за триместр
-                (0,06–0,08 SD за учебный год).
-              </p>
-              <div className="text-sm text-gray-600 border-t border-gray-200 pt-4">
-                <p className="font-semibold mb-2">Оговорки:</p>
+              <div className="text-gray-700 mb-4 space-y-3">
+                <p>
+                  Исследование NBER (Working Paper 35620, Oreopoulos et al., 2026):
+                </p>
                 <ul className="list-disc list-inside space-y-1">
-                  <li>Эффект при активном использовании (17% сессий с ошибками)</li>
-                  <li>Исследование в 18 средних школах Теннесси</li>
-                  <li>Результаты могут быть специфичны для контекста США</li>
+                  <li>Назначение Khanmigo повышает математические достижения на 1,3 национальных процентильных ранга за триместр</li>
+                  <li>Эффект составляет 0,06–0,08 SD за учебный год</li>
+                  <li>Исследование: 18 средних школ Теннесси, 2024–2026</li>
+                </ul>
+              </div>
+              <div className="text-sm text-gray-600 border-t border-gray-200 pt-4">
+                <p className="font-semibold mb-2">Критические оговорки:</p>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>
+                    <strong>Низкая частота использования:</strong> лишь 17% сессий с ошибками задействовали Khanmigo — эффект измерен при ограниченной интенсивности
+                  </li>
+                  <li>
+                    <strong>Сопоставимость с контролем:</strong> контрольная группа имела доступ к другим цифровым ресурсам; абсолютный выигрыш относительно практики без ИИ может быть меньше заявленного
+                  </li>
+                  <li>
+                    <strong>Контекстуальная специфичность:</strong> результаты получены в средних школах США и могут не воспроизводиться в иных образовательных системах
+                  </li>
+                  <li>
+                    <strong>Эффект назначения (ITT):</strong> измерялось влияние предложения инструмента, а не фактического использования — real-world эффект при системном внедрении неясен
+                  </li>
                 </ul>
               </div>
               <a
@@ -310,7 +320,7 @@ export default function App() {
             инфраструктура и практика
           </p>
           <div className="bg-[#f3f4f6] p-4 md:p-8 overflow-x-auto">
-            <div ref={mermaidRef} className="mermaid">
+            <pre className="mermaid">
               {`mindmap
   root(("ИИ в образовании"))
     Исследования
@@ -362,7 +372,7 @@ export default function App() {
         ("Отсутствие политик")
         ("Недостаток финансирования")
         ("Сопротивление изменениям")`}
-            </div>
+            </pre>
           </div>
         </div>
       </section>
@@ -422,62 +432,73 @@ export default function App() {
       </section>
 
       {/* Блок 7: Источники и подвал */}
-      <footer className="px-6 py-12 border-t border-gray-200">
+      <footer className="px-6 py-16 border-t border-gray-200 bg-[#f3f4f6]">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-[#1e3a8a] mb-6">Источники</h2>
-          <ul className="space-y-3 text-gray-700 mb-8">
-            <li>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-8">
+            Источники
+          </h2>
+          <ul className="space-y-4 text-gray-700 mb-12 text-base leading-relaxed">
+            <li className="flex items-start gap-2">
+              <span className="text-[#1e3a8a] font-semibold mt-0.5">1.</span>
               <a
                 href="https://www.nber.org/papers/w35620"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#1e3a8a] hover:underline"
               >
-                NBER Working Paper 35620: &laquo;One Click Away: AI Tutoring with
-                Khanmigo in a Two-Year School Experiment&raquo; (Oreopoulos et
-                al., 2026)
+                nber.org/papers/w35620 — Oreopoulos P. et al. &laquo;One Click
+                Away: AI Tutoring with Khanmigo in a Two-Year School
+                Experiment&raquo;, NBER Working Paper 35620, 2026
               </a>
             </li>
-            <li>
+            <li className="flex items-start gap-2">
+              <span className="text-[#1e3a8a] font-semibold mt-0.5">2.</span>
               <a
                 href="https://eur-lex.europa.eu/eli/reg/2024/1689"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#1e3a8a] hover:underline"
               >
-                EU AI Act — Regulation (EU) 2024/1689 of the European Parliament
-                and of the Council
+                eur-lex.europa.eu — Regulation (EU) 2024/1689 (32024R1689), AI
+                Act, European Parliament and of the Council
               </a>
             </li>
-            <li>
+            <li className="flex items-start gap-2">
+              <span className="text-[#1e3a8a] font-semibold mt-0.5">3.</span>
               <a
                 href="https://www.unesco.org/en/artificial-intelligence/education"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#1e3a8a] hover:underline"
               >
-                UNESCO: Artificial Intelligence in Education
+                unesco.org — Artificial Intelligence in Education
               </a>
             </li>
-            <li>
+            <li className="flex items-start gap-2">
+              <span className="text-[#1e3a8a] font-semibold mt-0.5">4.</span>
               <a
                 href="https://edu.gov.ru"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#1e3a8a] hover:underline"
               >
-                Министерство просвещения Российской Федерации
+                edu.gov.ru — Министерство просвещения Российской Федерации
               </a>
             </li>
           </ul>
 
-          <div className="border-t border-gray-300 pt-8 text-sm text-gray-600 space-y-2">
-            <p>
-              <strong>Маркировка:</strong> Для генерации сайта использовался Qwen
-              (режим Веб-разработка); диаграмма — Mermaid; фактчекинг и
-              редактура выполнены автором.
-            </p>
-            <p className="text-xs text-gray-500 mt-4">
+          <div className="border-t border-gray-300 pt-8 space-y-4">
+            <div className="bg-white p-6 border-l-4 border-[#1e3a8a]">
+              <p className="text-sm font-semibold text-[#1e3a8a] mb-2">
+                Маркировка ИИ
+              </p>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Для генерации сайта использовался Qwen (режим Веб-разработка);
+                диаграмма — Mermaid.js; фактчекинг и редактура выполнены
+                автором.
+              </p>
+            </div>
+            <p className="text-xs text-gray-500">
               Материал подготовлен в информационных целях. Все утверждения
               проверены по указанным источникам. Дата последней проверки: 2026.
             </p>
